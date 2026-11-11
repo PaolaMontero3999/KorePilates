@@ -1,4 +1,5 @@
-/* 1. Colores y estilos generales */
+/*1. COLORES Y ESTILOS GENERALES */
+
 :root {
     --crema: #faf6ef;
     --rosa: #ead2ce;
@@ -14,6 +15,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -60,8 +62,11 @@ a:hover {
     text-decoration-thickness: 2px;
 }
 
-a:focus-visible, input:focus-visible, select:focus-visible,
-textarea:focus-visible, button:focus-visible {
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
     outline: 3px solid var(--rosa-oscuro);
     outline-offset: 5px;
 }
@@ -77,9 +82,18 @@ section {
     scroll-margin-top: 24px;
 }
 
-/* 2. Cabecera y navegación */
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+
+/* 2. ENCABEZADO Y MENÚ */
+
 header {
-   
     background-color: #fff8f5;
     position: fixed;
     top: 0;
@@ -132,13 +146,23 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* 3. Portada: texto e imagen de fondo */
+
+/*3. SECCIÓN INICIO */
+
 #inicio {
     min-height: 650px;
     padding-top: 110px;
     padding-bottom: 110px;
     background-color: var(--rosa);
-    background-image: linear-gradient(90deg, #faf6ef 0%, #faf6ef 34%, rgba(250, 246, 239, 0.88) 48%, rgba(250, 246, 239, 0) 72%), url('imagenes/paola.png');
+    background-image:
+        linear-gradient(
+            90deg,
+            #faf6ef 0%,
+            #faf6ef 34%,
+            rgba(250, 246, 239, 0.88) 48%,
+            rgba(250, 246, 239, 0) 72%
+        ),
+        url('imagenes/paola.png');
     background-size: cover, auto 100%;
     background-position: center, right center;
     background-repeat: no-repeat;
@@ -161,8 +185,8 @@ nav a:hover {
     max-width: 420px;
 }
 
-/* Botones: siguen siendo enlaces porque llevan a otra sección. */
-#inicio > a, #online > a {
+#inicio > a,
+#online > a {
     display: inline-block;
     margin: 10px 10px 0 0;
     padding: 12px 21px;
@@ -176,17 +200,21 @@ nav a:hover {
     transition: background-color 0.2s;
 }
 
-#inicio > a:last-child, #online > a:last-child {
+#inicio > a:last-child,
+#online > a:last-child {
     background: var(--crema);
     color: var(--rosa-oscuro);
 }
 
-#inicio > a:hover, #online > a:hover {
+#inicio > a:hover,
+#online > a:hover {
     background: var(--marron);
     color: var(--blanco);
 }
 
-/* 4. Presentación del estudio */
+
+/*  4. PRESENTACIÓN DEL ESTUDIO */
+
 #estudio {
     text-align: center;
 }
@@ -196,7 +224,9 @@ nav a:hover {
     margin: 0 auto 20px;
 }
 
-/* 5. Sobre mí: fotografía a la izquierda y texto a la derecha */
+
+/*5. SOBRE MÍ= */
+
 #sobre-mi {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -215,18 +245,21 @@ nav a:hover {
     border-radius: 180px 180px 8px 8px;
 }
 
-#sobre-mi h2, #sobre-mi p {
+#sobre-mi h2,
+#sobre-mi p {
     grid-column: 2;
 }
 
-/* 6. Tarjetas de clases y productos */
-#clases, #tienda {
+
+/*6. CLASES */
+
+#clases {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
 }
 
-#clases > h2, #tienda > h2, #tienda > p {
+#clases > h2 {
     grid-column: 1 / -1;
     margin-bottom: 0;
 }
@@ -252,24 +285,28 @@ article > a {
     background: var(--rosa);
 }
 
+
+/* 7. PILATES ONLINE*/
+
 #online {
     background: var(--rosa);
 }
 
-#online p, #online ul {
+#online p,
+#online ul {
     max-width: 720px;
 }
 
-ul {
-    padding-left: 22px;
-}
 
-li {
-    margin-bottom: 6px;
-}
+/*8. TIENDA*/
 
 #tienda {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: block;
+}
+
+#tienda > h2,
+#tienda > p {
+    margin-bottom: 0;
 }
 
 #tienda strong {
@@ -284,12 +321,68 @@ li {
     font-size: 0.8rem;
 }
 
-/* 7. Formulario de contacto */
+/* Distribución de los productos */
+
+#tienda .productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Tarjetas de productos */
+
+#tienda .productos article {
+    min-width: 0;
+    background-color: #faf6f3;
+    border: 1px solid #eadbd7;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+/* Imágenes de productos */
+
+#tienda article img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+#tienda .productos article img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Imagen específica de calcetines */
+
+#tienda .productos img.foto-calcetines {
+    width: 65%;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Distribución adicional */
+
+.productos-derecha {
+    display: grid;
+    gap: 20px;
+}
+
+
+/* 9. CONTACTO Y FORMULARIO */
+
 #contacto {
     background: #f0e4dd;
 }
 
-#contacto > h2, #contacto > p, form {
+#contacto > h2,
+#contacto > p,
+form {
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
@@ -310,7 +403,9 @@ label {
     font-weight: bold;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
     width: 100%;
     padding: 13px;
     border: 1px solid #ad9690;
@@ -339,7 +434,9 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* 8. Pie de página */
+
+/*10. PIE DE PÁGINA */
+
 footer {
     padding: 45px 6%;
     background: var(--marron);
@@ -363,8 +460,10 @@ footer a {
     font-size: 0.85rem;
 }
 
-/* 9. Adaptación a tablet y móvil */
+/* 11. ADAPTACIÓN A TABLET*/
+
 @media (max-width: 1000px) {
+
     header {
         flex-direction: column;
     }
@@ -386,7 +485,19 @@ footer a {
     }
 }
 
+/*12. ADAPTACIÓN DE LA TIENDA*/
+
+@media (max-width: 800px) {
+
+    #tienda .productos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 13. ADAPTACIÓN A MÓVIL*/
+
 @media (max-width: 650px) {
+
     section {
         padding: 55px 7%;
     }
@@ -403,12 +514,14 @@ footer a {
         background-color: var(--rosa);
     }
 
-    #inicio > a, #online > a {
+    #inicio > a,
+    #online > a {
         display: block;
         margin-right: 0;
     }
 
-    #sobre-mi, #tienda {
+    #sobre-mi,
+    .productos-tienda {
         grid-template-columns: 1fr;
     }
 
@@ -420,7 +533,8 @@ footer a {
         margin-bottom: 30px;
     }
 
-    #sobre-mi h2, #sobre-mi p {
+    #sobre-mi h2,
+    #sobre-mi p {
         grid-column: 1;
     }
 
@@ -428,10 +542,13 @@ footer a {
         grid-row: 1;
     }
 
-    article, form {
+    article,
+    form {
         padding: 24px;
     }
 }
+
+/* ACCESIBILIDAD */
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -441,105 +558,4 @@ footer a {
     a {
         transition: none;
     }
-}
-#tienda article img {
-    width: 100%;
-    height: auto;
-    margin-bottom: 20px;
-    border-radius: 8px;
-}
-/* Tienda: tabla a la izquierda y tres productos a la derecha */
-#tienda {
-    display: block;
-}
-
-
-/* TRES PRODUCTOS EN FILA */
-
-#tienda .productos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-}
-
-#tienda .productos article {
-    min-width: 0;
-    background-color: #faf6f3;
-    border: 1px solid #eadbd7;
-    border-radius: 15px;
-    padding: 20px;
-}
-
-#tienda .productos article img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-@media (max-width: 800px) {
-    #tienda .productos {
-        grid-template-columns: 1fr;
-    }
-}
-
-.productos-derecha {
-    display: grid;
-    gap: 20px;
-}
-
-#tienda article img {
-    width: 100%;
-    height: auto;
-    margin-bottom: 20px;
-    border-radius: 8px;
-}
-
-
-@media (max-width: 650px) {
-    .productos-tienda {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* TRES PRODUCTOS EN FILA */
-
-#tienda .productos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-}
-
-#tienda .productos article {
-    min-width: 0;
-    background-color: #faf6f3;
-    border: 1px solid #eadbd7;
-    border-radius: 15px;
-    padding: 20px;
-}
-
-#tienda .productos article img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-@media (max-width: 800px) {
-    #tienda .productos {
-        grid-template-columns: 1fr;
-    }
-}
-#tienda .productos img.foto-calcetines {
-    width: 65%;
-    height: 180px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-}
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
 }
