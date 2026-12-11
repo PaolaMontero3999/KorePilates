@@ -11,7 +11,12 @@
     <!-- Cabecera y menú de navegación -->
     <header>
         <a href="#inicio" aria-label="KORE Pilates Studio, inicio">KORE <span>Pilates Studio</span></a>
-        <nav aria-label="Menú principal">
+        <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="menu-principal" aria-label="Menú principal">
             <ul>
                 <li><a href="#estudio">El estudio</a></li>
                 <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -192,5 +197,46 @@
         <p>&copy; 2026 KORE Pilates Studio. Proyecto académico de Paola Montero.</p>
         <a href="#inicio">Volver al inicio</a>
     </footer>
+
+    <script>
+        const header = document.querySelector('header');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelectorAll('#menu-principal a');
+
+        function cerrarMenu() {
+            header.classList.remove('menu-abierto');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menú');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const abierto = header.classList.toggle('menu-abierto');
+            menuToggle.setAttribute('aria-expanded', String(abierto));
+            menuToggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener('click', cerrarMenu);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (header.classList.contains('menu-abierto') && !header.contains(event.target)) {
+                cerrarMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && header.classList.contains('menu-abierto')) {
+                cerrarMenu();
+                menuToggle.focus();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 650 && header.classList.contains('menu-abierto')) {
+                cerrarMenu();
+            }
+        });
+    </script>
 </body>
 </html>
